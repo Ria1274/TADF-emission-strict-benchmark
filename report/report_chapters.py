@@ -37,7 +37,8 @@ def chapter1():
           "of the order of the thermal energy at room temperature, triplets can be converted back into singlets by "
           "absorbing a little heat, a process called reverse intersystem crossing. The recycled singlets then emit as "
           "fluorescence that appears after a delay. Uoyama *et al.* showed in 2012 that purely organic molecules "
-          "designed in this way can reach internal efficiencies close to 100% in OLEDs {cite:uoyama}, and TADF has "
+          "designed in this way reach intrinsic fluorescence efficiencies above 90% and external electroluminescence "
+          "efficiencies above 19%, comparable to phosphorescent OLEDs {cite:uoyama}, and TADF has "
           "since become one of the most active areas of emitter research."),
         ("h2", "Machine Learning for Molecules"),
         P("Machine learning builds a model that maps a description of a molecule to a property of interest, using "
@@ -124,7 +125,7 @@ def chapter2():
           "manual checking. From this resource the same authors prepared TadfPL, a set of 643 photoluminescence records "
           "with molecular structures, solvents and peak wavelengths, and trained models to predict the peak "
           "{cite:huang2026}. One of their simplest and most effective recipes combined ridge regression with an RDKit "
-          "path fingerprint (paths of 4 to 10 atoms folded into 65,536 bits), and they reported errors below 0.13 eV "
+          "path fingerprint (paths of 4 to 10 bonds folded into 65,536 bits), and they reported errors below 0.13 eV "
           "on a stratified random test split. They also released their train, validation and test files, which we use "
           "here as split H."),
         ("h2", "Molecular Representations"),
@@ -137,9 +138,10 @@ def chapter2():
           "coefficient or the topological polar surface area (TPSA), which is obtained as a sum of fragment "
           "contributions {cite:ertl}. RDKit provides about two hundred such descriptors {cite:rdkit}."),
         P("Deng *et al.* carried out a systematic study of the elements that control molecular property prediction "
-          "{cite:deng}. Their work indicates that simple fixed representations such as fingerprints and descriptors "
-          "remain strong baselines against learned representations, and that conclusions depend strongly on the "
-          "dataset and on how it is split. This supports our choice of fixed representations and simple models, with "
+          "{cite:deng}. After training more than 60,000 models, they reported that representation-learning models "
+          "performed only modestly on most datasets compared with models on fixed representations such as "
+          "fingerprints and descriptors, that several elements of the evaluation set-up can change the conclusions, "
+          "and that dataset size is essential for learned representations to excel. This supports our choice of fixed representations and simple models, with "
           "the emphasis placed on evaluation."),
         ("h2", "Evaluation under Distribution Shift"),
         P("A model is useful only if it predicts molecules that differ from those it was trained on. The MoleculeNet "
@@ -147,9 +149,9 @@ def chapter2():
           "The scaffold is the Bemis-Murcko framework, the ring systems and the chains that link them, obtained by "
           "removing all side chains {cite:bemis}. Placing all molecules with the same scaffold on one side of the "
           "split prevents a model from seeing the exact framework of a test molecule. For optical properties of dyes, "
-          "Greenman *et al.* trained deep models on experimental absorption and emission peaks, combined them with "
-          "lower-cost computed values, and examined how the error grows when the test molecules are structurally "
-          "distinct from the training molecules {cite:greenman}."),
+          "Greenman *et al.* trained directed message-passing neural networks to predict the absorption peaks of dyes "
+          "in solution, improved them with an auxiliary model trained on more than 28,000 TD-DFT calculations, and "
+          "evaluated them under rigorous splitting strategies against a regression-tree baseline {cite:greenman}."),
         P("Jablonka sharpened the concern for literature data {cite:jablonka}. Across five tasks, including the emission "
           "wavelength of TADF emitters, models trained on ordinary chemical descriptors predicted bibliographic "
           "metadata such as the author, journal and year, and the predicted metadata alone could sometimes rival "
@@ -163,10 +165,10 @@ def chapter2():
           "Angelopoulos and Bates give an accessible introduction to the method and its variants, including "
           "intervals whose width is scaled by an estimate of difficulty {cite:angelopoulos}. Srivastava and Kassetty "
           "recently audited conformal calibration for molecular property models under a scaffold shift and found that "
-          "coverage depends on where the calibration molecules come from: calibrating on molecules similar to the "
-          "training set gave coverage below the target, while calibrating on novel scaffolds recovered it "
-          "{cite:srivastava}. They also found that interval width tracked local label variance more than chemical "
-          "novelty."),
+          "coverage depends on where the calibration molecules come from: calibrating on molecules drawn from the "
+          "training scaffolds gave coverage below the target, while calibrating on novel scaffolds recovered it "
+          "{cite:srivastava}. They also found that the abstention score tracked local label variance more than "
+          "chemical novelty."),
         ("h2", "Research Gap"),
         P("The studies above establish that random splits can flatter molecular models and that literature data carry "
           "non-chemical signals. For TADF emission, however, we did not find a study that scores the same models and "
@@ -175,24 +177,13 @@ def chapter2():
           "similarity-aware intervals to the predictions. Table {tab:novelty} summarises this position for each "
           "experiment and split. The label \"no prior report found\" reflects our own literature search and is not "
           "proof that no such study exists."),
-        ("table", "novelty",
-         "Novelty matrix of the experiments of this project against the splits used (P = previously reported, "
-         "PD = partly reported for non-TADF dyes, N = no prior report found in our literature search)",
-         ["Experiment (model + features)", "H", "A", "B", "C", "D", "E"],
-         [["0: median ruler", "N", "N", "N", "N", "N", "N"],
-          ["1: ridge + RDKit path fingerprint", "P {cite:huang2026}", "P {cite:huang2026}", "N", "N", "N", "N"],
-          ["2(i): ridge + 12 generic descriptors", "-", "N", "N", "N", "N", "N"],
-          ["2(ii): ridge + Morgan fingerprint", "-", "PD {cite:greenman}", "PD {cite:greenman}", "N", "N", "N"],
-          ["3(i): ridge + 20 physics-guided descriptors", "-", "N", "N", "N", "N", "N"],
-          ["3(ii): ridge + all RDKit descriptors", "-", "N", "N", "N", "N", "N"],
-          ["4(i): forest + 12 generic descriptors", "-", "N", "N", "N", "N", "N"],
-          ["4(ii): forest + Morgan fingerprint", "-", "PD {cite:greenman}", "PD {cite:greenman}", "N", "N", "N"],
-          ["4(iii): forest + 20 physics-guided descriptors", "-", "N", "N", "N", "N", "N"],
-          ["5: conformal intervals (ridge + Morgan)", "-", "-", "-", "-", "-", "N"],
-          ["6: per-prediction explanations (ridge + Morgan)", "-", "-", "-", "-", "-", "N"]],
-         [5.4, 1.5, 1.5, 1.5, 1.2, 1.2, 1.2], 9),
-        P("A dash in Table {tab:novelty} means that the combination was not run in this project. The labels for "
-          "split A treat a random split as comparable to the stratified random split of Huang and Cole."),
+        ("tableimg", "novelty", "Novelty matrix of the experiments of this project against the splits used",
+         "report/figures/novelty_matrix.png", 14.6),
+        P("In Table {tab:novelty}, \"Known\" marks standard practice or a combination reported before, such as the "
+          "random-split evaluation of Huang and Cole {cite:huang2026}; \"Partly\" marks a combination reported for "
+          "non-TADF dyes, and only with a scaffold split {cite:greenman}; \"New\" marks a combination for which our "
+          "search found no prior report; \"Ref.\" marks the median ruler, which serves as the reference baseline; and a "
+          "dash marks a combination that was not run in this project."),
     ]
 
 
@@ -353,7 +344,7 @@ def chapter3():
         ("fig", "toluene", ["00_data_preparation/figures/toluene_atoms.png"],
          "Toluene with RDKit atom numbers, the worked example used for the Morgan fingerprint (11 set bits)", 6.5),
         ("h3", "RDKit path fingerprint"),
-        P("The RDKit path fingerprint enumerates paths of bonded atoms, here between 4 and 10 atoms long, and hashes "
+        P("The RDKit path fingerprint enumerates paths of bonded atoms, here between 4 and 10 bonds long, and hashes "
           "each path into one of 65,536 bits {cite:rdkit}. These are the settings of Huang and Cole {cite:huang2026}. "
           "Longer paths can capture larger units such as a whole carbazole attached to a phenylene linker. Across our "
           "molecules a median of 5977 bits were set per molecule, so the matrix is stored in sparse form."),

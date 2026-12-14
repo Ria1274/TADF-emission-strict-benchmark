@@ -145,7 +145,7 @@ class Numbers:
                 h3 += 1
             elif kind == "fig":
                 fig += 1; self.labels["fig:" + b[1]] = f"{chap}.{fig}"
-            elif kind == "table":
+            elif kind in ("table", "tableimg"):
                 tab += 1; self.labels["tab:" + b[1]] = f"{chap}.{tab}"
             elif kind == "eq":
                 eq += 1; self.labels["eq:" + b[1]] = f"{chap}.{eq}"
@@ -417,6 +417,20 @@ class Builder:
         sp = self.doc.add_paragraph()
         pformat(sp, after=4, spacing=1.0)
 
+    def table_image(self, key, caption, path, width_cm):
+        """A table drawn as an image: numbered as a table, caption above."""
+        num = self.N.labels["tab:" + key]
+        cp = self.doc.add_paragraph()
+        pformat(cp, "center", 1.15, 8, 4, keep_next=True)
+        self.marker(cp, "T" + num)
+        r = cp.add_run(f"Table {num} "); font(r, 11, True)
+        add_rich(cp, self.N.resolve(caption), 11)
+        self.lot.append((num, self.N.resolve(caption), "T" + num))
+        p = self.doc.add_paragraph()
+        pformat(p, "center", 1.0, 2, 8)
+        path = Path(path) if Path(path).is_absolute() else ROOT / path
+        p.add_run().add_picture(str(path), width=Cm(width_cm))
+
     def code(self, text):
         for line in text.rstrip("\n").split("\n"):
             p = self.doc.add_paragraph()
@@ -510,11 +524,13 @@ class Builder:
                 self.table(b[1], b[2], b[3], b[4], *(b[5:] if len(b) > 5 else []))
             elif kind == "code":
                 self.code(b[1])
+            elif kind == "tableimg":
+                self.table_image(b[1], b[2], b[3], b[4])
             elif kind == "references":
                 self.prelim_heading("REFERENCES", "P_REFS")
                 for i, k in enumerate(self.N.cite_order, 1):
                     p = self.doc.add_paragraph()
-                    pformat(p, "justify", 1.15, 0, 6, left_indent=1.0, first_indent=-1.0)
+                    pformat(p, "left", 1.15, 0, 6, left_indent=1.0, first_indent=-1.0)
                     p.paragraph_format.tab_stops.add_tab_stop(Cm(1.0))
                     r = p.add_run(f"[{i}]\t"); font(r, 12)
                     add_rich(p, T.REFERENCES[k], 12)
@@ -608,11 +624,30 @@ def main():
     tmp.unlink(missing_ok=True)
     # pass 2: real page numbers, no markers
     d2 = Builder(blocks, pages=pages, markers=False).build(plan)
+    cp = d2.core_properties
+    cp.author = " and ".join(n for n, _ in T.STUDENTS)
+    cp.last_modified_by = cp.author
+    cp.title = T.TITLE
+    cp.comments = ""
+    cp.subject = "B.Tech project report, Department of Applied Physics, Delhi Technological University"
     d2.save(DOCX)
     print("saved", DOCX)
     pdf = to_pdf(DOCX)
     if pdf:
+        set_pdf_metadata(pdf)
         print("saved", pdf)
+
+
+def set_pdf_metadata(pdf):
+    """Write the title and authors into the PDF (the Word export leaves them empty)."""
+    from pypdf import PdfReader, PdfWriter
+    w = PdfWriter(clone_from=PdfReader(str(pdf)))
+    w.add_metadata({"/Title": T.TITLE, "/Author": " and ".join(n for n, _ in T.STUDENTS),
+                    "/Subject": "B.Tech project report, Department of Applied Physics, Delhi Technological University"})
+    tmp = pdf.with_name("_meta.pdf")
+    with open(tmp, "wb") as f:
+        w.write(f)
+    tmp.replace(pdf)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ def chapter4():
         P("All work was carried out in Jupyter notebooks that share one helper file, so that every experiment used "
           "identical data, features, splits and scoring. The work proceeded in four phases: data preparation "
           "(notebook 00), point-prediction experiments (Experiments 0 to 4), uncertainty and explanation (Experiments "
-          "5 and 6), and a summary. Fig. {fig:flow} gives an overview of the pipeline."),
+          "5 and 6), and a summary. Fig. {fig:flow} gives an overview of the pipeline. The notebooks, the helper code and all saved results are publicly available at https://github.com/Ria1274/TADF-emission-strict-benchmark."),
         ("fig", "flow", [str(flow)], "Overview of the data, feature, split, model and evaluation pipeline", 11.5),
         ("h2", "Dataset"),
         P("The journal supplement of Huang and Cole {cite:huang2026} could not be downloaded automatically, because the "
@@ -64,6 +64,12 @@ def chapter4():
           "755 nm with a median of 502 nm (Fig. {fig:hist})."),
         ("table", "counts", "Dataset counts measured in notebook 00, next to the figures given by Huang and Cole",
          ["Quantity", "Measured here", "Paper / expected"], count_rows, [7.6, 3.0, 4.0], 10),
+        P("Fig. {fig:s_dl} shows the notebook cell that downloaded the pinned files, and Fig. {fig:s_cnt} the final "
+          "count check from which Table {tab:counts} was built."),
+        ("fig", "s_dl", [SHOT.format("nb00_download")], "Notebook 00 cell that downloads the TadfPL files from the "
+         "pinned GitHub commit, as executed in JupyterLab", 13.0),
+        ("fig", "s_cnt", [SHOT.format("nb00_counts")], "Notebook 00 cell with the final count check against the "
+         "figures of the paper", 13.0),
         ("fig", "hist", ["00_data_preparation/figures/wavelength_histogram_all.png"],
          "Distribution of photoluminescence peak wavelengths over all 648 rows and all solvents", FIGW),
         ("h2", "Data Preparation"),
@@ -91,7 +97,7 @@ def chapter4():
           "training molecules only."),
         ("table", "features", "The five feature sets",
          ["Feature set", "Type", "Length", "Notes"],
-         [["RDKit path fingerprint", "fingerprint", "65,536 bits", "paths of 4 to 10 atoms; Huang and Cole's setting"],
+         [["RDKit path fingerprint", "fingerprint", "65,536 bits", "paths of 4 to 10 bonds; Huang and Cole's setting"],
           ["Morgan fingerprint", "fingerprint", "2,048 bits", "radius 2; also used for all similarities"],
           ["Generic descriptors", "descriptors", "12", "common whole-molecule properties (Appendix 2)"],
           ["Physics-guided descriptors", "descriptors", "20", "grouped by physical factor (Table {tab:physics})"],
@@ -129,7 +135,7 @@ def chapter4():
           ["SIM_CUTOFF", "0.65", "Tanimoto value that defines a near-copy"],
           ["RIDGE_ALPHA", "1.0", "ridge penalty, never tuned on test data"],
           ["MORGAN_RADIUS, MORGAN_BITS", "2, 2048", "Morgan fingerprint settings"],
-          ["RDKIT_FP", "4 to 10 atoms, 65,536 bits", "RDKit path fingerprint settings"],
+          ["RDKIT_FP", "4 to 10 bonds, 65,536 bits", "RDKit path fingerprint settings"],
           ["FOREST_TREES", "300", "trees per random forest"],
           ["INTERVAL_TARGET", "0.90", "target coverage of prediction intervals"],
           ["ADAPTIVE_OFFSET", "0.1", "offset δ in the adaptive scale"]],
@@ -241,7 +247,7 @@ def chapter5():
     c3_rows = [[r["split"], f3(m.loc["3(i): ridge + 20 physics", r["split"]]), f3(m.loc["3(ii): ridge + all descriptors", r["split"]]),
                 f"{r['difference (all - physics)']:+.3f}", f"{r['relative gain of all (%)']:.1f}"] for _, r in c3.iterrows()]
     W2 = 7.1
-    return [
+    return add_screens([
         ("chapter", 5, "Results and Discussion"),
         P("This chapter reports the results of Experiments 0 to 6 in turn, compares them across splits and then "
           "discusses what they mean. All numbers are read from the saved outputs of the notebooks. Errors are mean "
@@ -513,7 +519,7 @@ def chapter5():
         P("On split E the best model was ridge with the RDKit path fingerprint, at 0.191 eV, followed by the forest "
           "with the Morgan fingerprint (0.222 eV), the forest with the physics-guided descriptors (0.235 eV) and ridge "
           "with the Morgan fingerprint (0.240 eV). This was a surprise: the method of Huang and Cole lost the most "
-          "accuracy in relative terms, yet it remained the strongest. Its long paths of 4 to 10 atoms may describe "
+          "accuracy in relative terms, yet it remained the strongest. Its long paths of 4 to 10 bonds may describe "
           "whole donor and acceptor units better than the small circular neighbourhoods of the Morgan fingerprint."),
         ("h3", "Physics-guided descriptors against the others"),
         P("Table {tab:gaps} shows the gaps between feature sets on each split. With ridge, the physics-guided set beat "
@@ -546,7 +552,44 @@ def chapter5():
             "**Label quality.** The worst prediction in Experiment 6 involved a measured value that looks unusual and "
             "was not checked against its source paper.",
         ]),
-    ]
+    ])
+
+
+SCREENS = {  # table key after which a notebook screenshot is inserted: (png, experiment label, split)
+    "e0": ("exp0_E", "Experiment 0", "E"), "e1": ("exp1_E", "Experiment 1", "E"),
+    "e2i": ("exp2i_E", "Experiment 2(i)", "E"), "e2ii": ("exp2ii_E", "Experiment 2(ii)", "E"),
+    "e3i": ("exp3i_E", "Experiment 3(i)", "E"), "e3ii": ("exp3ii_E", "Experiment 3(ii)", "E"),
+    "e4i": ("exp4i_E", "Experiment 4(i)", "E"), "e4ii": ("exp4ii_E", "Experiment 4(ii)", "E"),
+    "e4iii": ("exp4iii_E", "Experiment 4(iii)", "E"),
+}
+SHOT = "report/figures/screens/{}.png"
+
+
+def add_screens(blocks):
+    out = []
+    for b in blocks:
+        out.append(b)
+        if b[0] == "table" and b[1] in SCREENS:
+            png, label, split = SCREENS[b[1]]
+            extra = []
+            if b[1] == "e1":
+                extra.append(("fig", "s_e1H", [SHOT.format("exp1_H")],
+                              "Notebook run of Experiment 1 on Huang's split H, as executed in JupyterLab", 14.0))
+            out.append(P(f"The notebook run behind the split {split} row of Table {{tab:{b[1]}}} is shown in Fig. "
+                         f"{{fig:s_{b[1]}}}" + (", and the run on Huang's split H in Fig. {fig:s_e1H}." if b[1] == "e1" else ".")))
+            out.append(("fig", f"s_{b[1]}", [SHOT.format(png)],
+                        f"Notebook run of {label} on split {split}: round-by-round errors, overall error and familiarity, "
+                        "as executed in JupyterLab", 14.0))
+            out += extra
+        if b[0] == "table" and b[1] == "int":
+            out.append(P("Fig. {fig:s_int} shows the notebook cell that produced Table {tab:int}."))
+            out.append(("fig", "s_int", [SHOT.format("exp5_rounds")],
+                        "Notebook cell of Experiment 5 that computes the overall coverage and width of the intervals", 14.0))
+        if b[0] == "fig" and b[1] == "bigmol":
+            out.append(P("Fig. {fig:s_e6} shows the notebook cell that selected the two molecules."))
+            out.append(("fig", "s_e6", [SHOT.format("exp6_pick")],
+                        "Notebook cell of Experiment 6 that selects the molecules with the largest and smallest errors", 14.0))
+    return out
 
 
 # =============================================================================== CHAPTER 6
@@ -649,10 +692,16 @@ def code_listings():
     return evaluate_src, "\n\n".join(split_src)
 
 
+JLAB = ROOT / "report" / "figures" / "jupyterlab_main.png"
+JLAB_BLOCKS = ([P("Fig. {fig:jlab} shows the project folder open in JupyterLab, with the notebook of Experiment 1."),
+                ("fig", "jlab", [str(JLAB)], "The TADF project folder and the notebook of Experiment 1 open in "
+                 "JupyterLab", 14.6)] if JLAB.exists() else [])
+
+
 def appendices():
     ev, sp = code_listings()
     A = [("appendix", "A1", "Notebooks and Folder Structure"),
-         P("All notebooks were run from a fresh kernel in the order listed in Table {tab:nbs}. Each writes its figures "
+         P("The complete project, including all notebooks and saved results, is available at https://github.com/Ria1274/TADF-emission-strict-benchmark. All notebooks were run from a fresh kernel in the order listed in Table {tab:nbs}. Each writes its figures "
            "(PNG, 200 dpi) and tables (CSV) to a figures folder inside its own directory."),
          ("table", "nbs", "Notebooks of the project", ["Notebook", "Purpose"],
           [["00_data_preparation.ipynb", "download, clean, average, features, similarity, splits"],
@@ -679,6 +728,7 @@ def appendices():
                   "  experiment_0/ ... experiment_6/   notebooks + figures/\n"
                   "  summary/                    summary notebook + figures/\n"
                   "  report/                     this report and build_report.py"),
+         *JLAB_BLOCKS,
          ("appendix", "A2", "Descriptor Lists"),
          ("table", "gen", "The 12 generic descriptors", ["Descriptor", "Meaning"], generic_rows(), [5.0, 9.6], 10),
          P("The 20 physics-guided descriptors are listed in Table {tab:physics}. Table {tab:alld} lists the 161 "
