@@ -1,0 +1,6 @@
+experiment,split,split_name,n_test,MAE_eV,MAE_nm_approx,median_nearest_train_sim,share_near_copy_in_train,share_paper_in_train
+exp3i_ridge_physics,A,Random,442,0.2352,47.4,0.721,0.686,0.783
+exp3i_ridge_physics,B,Scaffold (Bemis-Murcko),442,0.2359,47.6,0.714,0.647,0.738
+exp3i_ridge_physics,C,"Similarity (Tanimoto >= 0.65, chained)",442,0.2587,52.2,0.55,0.0,0.29
+exp3i_ridge_physics,D,"Publication (shared paper, chained)",442,0.2591,52.2,0.586,0.333,0.0
+exp3i_ridge_physics,E,Publication + similarity (strictest),442,0.2702,54.5,0.52,0.0,0.0

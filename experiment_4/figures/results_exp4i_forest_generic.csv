@@ -1,0 +1,6 @@
+experiment,split,split_name,n_test,MAE_eV,MAE_nm_approx,median_nearest_train_sim,share_near_copy_in_train,share_paper_in_train
+exp4i_forest_generic,A,Random,442,0.2205,44.5,0.721,0.686,0.783
+exp4i_forest_generic,B,Scaffold (Bemis-Murcko),442,0.2155,43.4,0.714,0.647,0.738
+exp4i_forest_generic,C,"Similarity (Tanimoto >= 0.65, chained)",442,0.2601,52.4,0.55,0.0,0.29
+exp4i_forest_generic,D,"Publication (shared paper, chained)",442,0.2565,51.7,0.586,0.333,0.0
+exp4i_forest_generic,E,Publication + similarity (strictest),442,0.2694,54.3,0.52,0.0,0.0

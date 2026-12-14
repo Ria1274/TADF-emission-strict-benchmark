@@ -1,0 +1,21 @@
+descriptor,factor,importance
+NumHAcceptors,Acceptor strength,0.2314
+fr_aniline,Donor strength,0.1352
+MaxPartialCharge,Acceptor strength,0.1137
+TPSA,CT polarity,0.1021
+MinPartialCharge,Donor strength,0.0876
+MaxEStateIndex,Acceptor strength,0.066
+fr_bicyclic,Conjugation and size,0.0594
+NumRotatableBonds,Twist and rigidity,0.0468
+fr_C_O_noCOO,Acceptor strength,0.0339
+NumAromaticCarbocycles,Conjugation and size,0.0315
+FractionCSP3,Conjugation and size,0.026
+fr_Ar_N,Acceptor strength,0.0221
+fr_nitrile,Acceptor strength,0.0086
+fr_sulfone,Acceptor strength,0.0086
+fr_aryl_methyl,Twist and rigidity,0.008
+NumAliphaticHeterocycles,Donor strength,0.0079
+fr_ether,Donor strength,0.0048
+PEOE_VSA13,Boron / multi-resonance,0.0022
+NumSpiroAtoms,Twist and rigidity,0.0022
+fr_halogen,Acceptor strength,0.002

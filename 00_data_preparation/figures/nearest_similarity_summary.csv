@@ -1,0 +1,7 @@
+,tested molecules,median nearest-training similarity,share with a near-copy (>= 0.65) in training
+H,60,0.706,0.683
+A,442,0.721,0.686
+B,442,0.714,0.647
+C,442,0.55,0.0
+D,442,0.586,0.333
+E,442,0.52,0.0

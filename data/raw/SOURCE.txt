@@ -1,0 +1,4 @@
+repository: Dingyun-Huang/tadf-photoluminescence-ml-prediction
+commit: e4c89b9ed5e2d058c377023f95ef951b173ff069
+download_date: 2026-12-14
+files: train.csv, val.csv, test.csv

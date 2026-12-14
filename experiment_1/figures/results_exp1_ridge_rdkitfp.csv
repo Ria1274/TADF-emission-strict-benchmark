@@ -1,0 +1,7 @@
+experiment,split,split_name,n_test,MAE_eV,MAE_nm_approx,median_nearest_train_sim,share_near_copy_in_train,share_paper_in_train
+exp1_ridge_rdkitfp,H,Huang's split (their train+val vs their test),60,0.1197,24.1,0.706,0.683,0.817
+exp1_ridge_rdkitfp,A,Random,442,0.1266,25.5,0.721,0.686,0.783
+exp1_ridge_rdkitfp,B,Scaffold (Bemis-Murcko),442,0.1265,25.5,0.714,0.647,0.738
+exp1_ridge_rdkitfp,C,"Similarity (Tanimoto >= 0.65, chained)",442,0.1805,36.4,0.55,0.0,0.29
+exp1_ridge_rdkitfp,D,"Publication (shared paper, chained)",442,0.1842,37.1,0.586,0.333,0.0
+exp1_ridge_rdkitfp,E,Publication + similarity (strictest),442,0.1909,38.5,0.52,0.0,0.0

@@ -1,0 +1,10 @@
+quantity,measured here,paper / expected
+rows (as downloaded),651,643
+exact duplicate rows removed,3,
+"distinct molecules, all solvents (SMILES as given)",600,593
+toluene rows (as downloaded),458,452
+toluene rows (after duplicate removal),455,
+toluene molecules after averaging,442,437
+constant descriptors dropped,56,about 56 (earlier run)
+molecules with NaN partial charges,1,1 (earlier run)
+descriptors kept in desc_all,161,

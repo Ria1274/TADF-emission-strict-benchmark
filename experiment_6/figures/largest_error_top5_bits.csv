@@ -1,0 +1,6 @@
+bit,effect_eV,direction,radius,pattern_in_this_molecule,training_molecules_with_bit,different_patterns_for_this_bit
+1686,-0.1563,redder,1,N(c)(c)c,136,4
+1948,-0.1058,redder,1,c(c)(c)S,17,4
+609,0.0978,bluer,2,c(cc)(c(c)c)c(c)n,83,1
+650,-0.0877,redder,0,O,76,1
+935,-0.0826,redder,0,N,299,2

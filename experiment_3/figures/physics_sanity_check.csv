@@ -1,0 +1,21 @@
+descriptor,factor,expected_sign,reason,coef_eV_per_SD,model_sign,model_agrees,spearman_alone,alone_agrees,share_nonzero
+fr_aniline,Donor strength,-1,"aryl amine donors raise the donor level, shrinking the CT gap",-0.1657,-1,yes,-0.491,yes,0.586
+NumAliphaticHeterocycles,Donor strength,-1,phenoxazine/phenothiazine/acridan-type strong donors have a non-aromatic central ring,0.0498,1,NO,-0.158,yes,0.507
+fr_ether,Donor strength,-1,"ether oxygen (e.g. in phenoxazine, methoxy) donates electrons",0.0023,1,NO,-0.132,yes,0.251
+MinPartialCharge,Donor strength,1,"a more negative minimum charge means a richer donor site, so larger value = weaker donor = bluer",0.0043,1,yes,0.055,yes,0.998
+NumHAcceptors,Acceptor strength,-1,more electron-accepting heteroatoms deepen the acceptor level,-0.0876,-1,yes,-0.56,yes,0.98
+fr_Ar_N,Acceptor strength,-1,"aromatic nitrogens (triazine, pyrimidine, pyridine) are acceptors",-0.0003,-1,yes,-0.014,yes,0.796
+fr_nitrile,Acceptor strength,-1,cyano groups are strong acceptors,-0.0312,-1,yes,-0.15,yes,0.224
+fr_sulfone,Acceptor strength,-1,sulfone is an acceptor (though a fairly weak one),-0.0002,-1,yes,0.04,NO,0.052
+fr_C_O_noCOO,Acceptor strength,-1,ketone carbonyls are acceptors,-0.1076,-1,yes,-0.17,yes,0.167
+fr_halogen,Acceptor strength,-1,fluorine / CF3 pull electrons (weak acceptor effect),-0.0548,-1,yes,-0.05,yes,0.052
+MaxPartialCharge,Acceptor strength,-1,"a strongly positive atom (B, carbonyl C) marks an electron-poor acceptor",0.0607,1,NO,0.183,NO,0.998
+MaxEStateIndex,Acceptor strength,-1,"high E-state marks electronegative acceptor atoms (=O, N of C#N)",-0.0051,-1,yes,-0.167,yes,1.0
+TPSA,CT polarity,-1,"more polar acceptor groups, a larger CT dipole and a smaller gap",-0.0638,-1,yes,-0.408,yes,0.998
+PEOE_VSA13,Boron / multi-resonance,1,boron-type multi-resonance emitters are mostly blue to green,0.0005,1,yes,0.156,yes,0.118
+NumAromaticCarbocycles,Conjugation and size,-1,"more aromatic rings, longer conjugation (particle in a box), redder",0.0744,1,NO,-0.09,yes,1.0
+fr_bicyclic,Conjugation and size,-1,fused rings extend conjugation,-0.1103,-1,yes,-0.005,yes,0.991
+FractionCSP3,Conjugation and size,1,sp3 carbons break conjugation,-0.0,-1,NO,0.139,yes,0.588
+NumRotatableBonds,Twist and rigidity,-1,"floppy molecules relax more in the excited state, larger Stokes shift",0.064,1,NO,-0.05,yes,0.991
+NumSpiroAtoms,Twist and rigidity,1,spiro junctions break conjugation and rigidify (bluer),0.034,1,yes,0.033,yes,0.09
+fr_aryl_methyl,Twist and rigidity,1,"ortho methyls force a larger donor-acceptor twist, less conjugation (weak, uncertain)",0.0005,1,yes,0.132,yes,0.154

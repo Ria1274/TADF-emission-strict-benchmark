@@ -1,0 +1,13 @@
+,H,A,B,C,D,E
+0: median ruler,0.2878,0.3098,0.3083,0.3224,0.3083,0.325
+1: ridge + RDKit fingerprint,0.1197,0.1266,0.1265,0.1805,0.1842,0.1909
+2(i): ridge + 12 generic,,0.2556,0.2559,0.2677,0.2616,0.2823
+2(ii): ridge + Morgan,,0.1626,0.1598,0.2232,0.2338,0.2398
+3(i): ridge + 20 physics,,0.2352,0.2359,0.2587,0.2591,0.2702
+3(ii): ridge + all descriptors,,0.1883,0.2036,0.2435,0.2393,0.253
+4(i): forest + 12 generic,,0.2205,0.2155,0.2601,0.2565,0.2694
+4(ii): forest + Morgan,,0.1751,0.1705,0.2108,0.2172,0.2222
+4(iii): forest + 20 physics,,0.1792,0.1834,0.2208,0.2179,0.2352
+median nearest-training similarity,0.706,0.721,0.714,0.55,0.586,0.52
+share with near-copy (>= 0.65) in training,0.683,0.686,0.647,0.0,0.333,0.0
+share with own paper in training,0.817,0.783,0.738,0.29,0.0,0.0

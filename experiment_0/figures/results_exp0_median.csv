@@ -1,0 +1,7 @@
+experiment,split,split_name,n_test,MAE_eV,MAE_nm_approx,median_nearest_train_sim,share_near_copy_in_train,share_paper_in_train
+exp0_median,H,Huang's split (their train+val vs their test),60,0.2878,58.0,0.706,0.683,0.817
+exp0_median,A,Random,442,0.3098,62.5,0.721,0.686,0.783
+exp0_median,B,Scaffold (Bemis-Murcko),442,0.3083,62.2,0.714,0.647,0.738
+exp0_median,C,"Similarity (Tanimoto >= 0.65, chained)",442,0.3224,65.0,0.55,0.0,0.29
+exp0_median,D,"Publication (shared paper, chained)",442,0.3083,62.2,0.586,0.333,0.0
+exp0_median,E,Publication + similarity (strictest),442,0.325,65.5,0.52,0.0,0.0

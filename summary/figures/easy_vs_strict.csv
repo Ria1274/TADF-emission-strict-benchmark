@@ -1,0 +1,10 @@
+,"mean of A, B","mean of C, D, E",B - A,E - A,E relative to A (%)
+0: median ruler,0.309,0.319,-0.002,0.015,4.906
+1: ridge + RDKit fingerprint,0.127,0.185,-0.0,0.064,50.79
+2(i): ridge + 12 generic,0.256,0.271,0.0,0.027,10.446
+2(ii): ridge + Morgan,0.161,0.232,-0.003,0.077,47.478
+3(i): ridge + 20 physics,0.236,0.263,0.001,0.035,14.881
+3(ii): ridge + all descriptors,0.196,0.245,0.015,0.065,34.36
+4(i): forest + 12 generic,0.218,0.262,-0.005,0.049,22.177
+4(ii): forest + Morgan,0.173,0.217,-0.005,0.047,26.899
+4(iii): forest + 20 physics,0.181,0.225,0.004,0.056,31.25
